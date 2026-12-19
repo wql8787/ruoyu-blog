@@ -239,6 +239,11 @@ html[data-focus-mode="true"] #sakura-blog-canvas {
   white-space: nowrap;
 }
 
+.editorial-prose td:first-child,
+.editorial-prose td code {
+  white-space: nowrap;
+}
+
 .editorial-prose img {
   max-width: 100%;
   height: auto;
