@@ -7,7 +7,7 @@ const blog = defineCollection({
   schema: z.object({
     title: z.string(),
     summary: z.string(),
-    category: z.enum(['essays', 'clinical', 'screening', 'travel']),
+    category: z.enum(['tinkering', 'watching', 'trips', 'notes']),
     tags: z.array(z.string()).default([]),
     date: z.coerce.date(),
     accentColor: z.string().default('#ff4d79'),

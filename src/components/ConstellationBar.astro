@@ -5,28 +5,28 @@ import Icon from './Icon.astro';
 const navItems = [
   {
     id: 'portal',
-    label: '星门',
+    label: '首页',
     href: CONSTELLATION.portal,
     icon: 'compass' as const,
     active: false,
   },
   {
     id: 'blog',
-    label: '文字',
+    label: '杂物堆',
     href: '/',
     icon: 'book-open' as const,
     active: true,
   },
   {
     id: 'lab',
-    label: '实验',
+    label: '小玩具',
     href: CONSTELLATION.lab,
     icon: 'flask' as const,
     active: false,
   },
   {
     id: 'gallery',
-    label: '展厅',
+    label: '藏品架',
     href: CONSTELLATION.gallery,
     icon: 'image' as const,
     active: false,
@@ -38,7 +38,7 @@ const navItems = [
   class="focus-hide fixed top-4 left-1/2 z-40 -translate-x-1/2 px-3 transition-all duration-300 max-sm:top-0 max-sm:w-full max-sm:bg-gradient-to-b max-sm:from-[#fdfbfc] max-sm:via-[#fdfbfc]/95 max-sm:to-transparent max-sm:pt-3.5 max-sm:pb-3"
 >
   <nav
-    aria-label="doki.top 星群导航"
+    aria-label="doki.top 杂货铺导航"
     class="doki-capsule mx-auto flex w-fit max-w-full items-center gap-0.5 rounded-full p-1"
   >
     {navItems.map((item) => (
@@ -67,7 +67,7 @@ const navItems = [
       id="constellation-mode-btn"
       type="button"
       aria-pressed="false"
-      title="切换现实 / 幻想模式"
+      title="切换常规 / 撒花模式"
       class="inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-semibold text-[#3a3a3c] transition-colors duration-200 hover:bg-white/60 hover:text-[#1d1d1f]"
     >
       <span data-mode-icon="reality">
@@ -76,7 +76,7 @@ const navItems = [
       <span data-mode-icon="fantasy" class="hidden">
         <Icon name="sparkles" class="h-3.5 w-3.5 text-[#ff4d79]" />
       </span>
-      <span data-mode-label class="hidden sm:inline">现实</span>
+      <span data-mode-label class="hidden sm:inline">常规</span>
     </button>
   </nav>
 </header>
