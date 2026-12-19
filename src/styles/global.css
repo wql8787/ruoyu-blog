@@ -244,6 +244,10 @@ html[data-focus-mode="true"] #sakura-blog-canvas {
   white-space: nowrap;
 }
 
+.editorial-prose td:last-child {
+  min-width: 180px;
+}
+
 .editorial-prose img {
   max-width: 100%;
   height: auto;
