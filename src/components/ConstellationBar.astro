@@ -1,0 +1,82 @@
+---
+import { CONSTELLATION } from '../config/constellation';
+import Icon from './Icon.astro';
+
+const navItems = [
+  {
+    id: 'portal',
+    label: '星门',
+    href: CONSTELLATION.portal,
+    icon: 'compass' as const,
+    active: false,
+  },
+  {
+    id: 'blog',
+    label: '文字',
+    href: '/',
+    icon: 'book-open' as const,
+    active: true,
+  },
+  {
+    id: 'lab',
+    label: '实验',
+    href: CONSTELLATION.lab,
+    icon: 'flask' as const,
+    active: false,
+  },
+  {
+    id: 'gallery',
+    label: '展厅',
+    href: CONSTELLATION.gallery,
+    icon: 'image' as const,
+    active: false,
+  },
+];
+---
+
+<header
+  class="focus-hide fixed top-4 left-1/2 z-40 -translate-x-1/2 px-3 transition-all duration-300 max-sm:w-full"
+>
+  <nav
+    aria-label="doki.top 星群导航"
+    class="doki-capsule mx-auto flex w-fit max-w-full items-center gap-0.5 rounded-full p-1"
+  >
+    {navItems.map((item) => (
+      <a
+        href={item.href}
+        data-constellation-link="true"
+        data-base-href={item.href}
+        aria-current={item.active ? 'page' : undefined}
+        class={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold tracking-wide whitespace-nowrap transition-colors duration-200 ${
+          item.active
+            ? 'bg-white/92 text-[#1d1d1f] shadow-[0_2px_8px_rgba(31,38,135,0.08),inset_0_1px_0_rgba(255,255,255,1)]'
+            : 'text-[#3a3a3c] hover:bg-white/55 hover:text-[#1d1d1f]'
+        }`}
+      >
+        <Icon
+          name={item.icon}
+          class={`h-3.5 w-3.5 ${item.active ? 'text-[#ff4d79]' : 'text-[#6e6e73]'}`}
+        />
+        <span>{item.label}</span>
+      </a>
+    ))}
+
+    <span class="mx-1 h-4 w-px bg-[#1d1d1f]/10" aria-hidden="true" />
+
+    <button
+      id="constellation-mode-btn"
+      type="button"
+      aria-pressed="false"
+      title="切换现实 / 幻想模式"
+      class="inline-flex cursor-pointer items-center gap-1 rounded-full px-2.5 py-1.5 text-xs font-semibold text-[#3a3a3c] transition-colors duration-200 hover:bg-white/60 hover:text-[#1d1d1f]"
+    >
+      <span data-mode-icon="reality">
+        <Icon name="sun" class="h-3.5 w-3.5" />
+      </span>
+      <span data-mode-icon="fantasy" class="hidden">
+        <Icon name="sparkles" class="h-3.5 w-3.5 text-[#ff4d79]" />
+      </span>
+      <span data-mode-label class="hidden sm:inline">现实</span>
+    </button>
+  </nav>
+</header>

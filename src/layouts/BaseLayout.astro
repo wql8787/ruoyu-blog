@@ -1,0 +1,255 @@
+---
+import '../styles/global.css';
+import ConstellationBar from '../components/ConstellationBar.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  showProgressBar?: boolean;
+}
+
+const {
+  title,
+  description = '若愚 · 手记 — 在医疗现实的温度与数字幻想的微光之间。',
+  showProgressBar = false,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN" data-doki-mode="reality" data-focus-mode="false">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="alternate" type="application/rss+xml" title="若愚 · 手记 RSS" href="/rss.xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff4d79'/%3E%3Cstop offset='100%25' stop-color='%233b82f6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cpath d='M32 46s-13.5-8.4-17.2-16.2C12 24 15.1 17 21.5 17c3.9 0 7.1 2.2 10.5 6 3.4-3.8 6.6-6 10.5-6 6.4 0 9.5 7 6.7 12.8C45.5 37.6 32 46 32 46z' fill='none' stroke='%23ffffff' stroke-width='3.5' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    {showProgressBar && (
+      <div
+        id="reading-progress-track"
+        aria-hidden="true"
+        class="pointer-events-none fixed top-0 right-0 left-0 z-50 h-[2px] bg-transparent"
+      >
+        <div
+          id="reading-progress-bar"
+          class="h-full w-0 bg-gradient-to-r from-[#ff4d79] to-[#ff7aa2] transition-[width] duration-75 ease-out"
+        />
+      </div>
+    )}
+
+    <!-- Shared soft-focus sakura background -->
+    <div class="blog-bg-layer" aria-hidden="true">
+      <img src="/assets/bg.png" alt="" class="blog-bg-image" />
+    </div>
+    <div class="blog-bg-veil" aria-hidden="true" />
+
+    <!-- Restrained low-density sakura drift (fantasy mode only) -->
+    <canvas
+      id="sakura-blog-canvas"
+      aria-hidden="true"
+      class="pointer-events-none fixed inset-0 z-[5] opacity-0 transition-opacity duration-500"
+    ></canvas>
+
+    <!-- Persistent Constellation Capsule -->
+    <ConstellationBar />
+
+    <!-- Page Content -->
+    <div class="relative z-10 min-h-screen pt-20 pb-16">
+      <slot />
+    </div>
+
+    <script is:inline>
+      (() => {
+        const html = document.documentElement;
+        const canvas = document.getElementById('sakura-blog-canvas');
+        let rafId = 0;
+        let petals = [];
+
+        function getInitialMode() {
+          const params = new URLSearchParams(window.location.search);
+          return params.get('mode') === 'fantasy' ? 'fantasy' : 'reality';
+        }
+
+        function appendModeToHref(rawHref, mode) {
+          if (!rawHref) return rawHref;
+          try {
+            const url = new URL(rawHref, window.location.origin);
+            if (mode === 'fantasy') {
+              url.searchParams.set('mode', 'fantasy');
+            } else {
+              url.searchParams.delete('mode');
+            }
+            if (url.origin === window.location.origin && rawHref.startsWith('/')) {
+              return `${url.pathname}${url.search}${url.hash}`;
+            }
+            return url.toString();
+          } catch {
+            return rawHref;
+          }
+        }
+
+        function syncConstellationLinks(mode) {
+          const links = document.querySelectorAll('[data-constellation-link="true"]');
+          links.forEach((el) => {
+            const baseHref = el.getAttribute('data-base-href') || el.getAttribute('href');
+            if (!baseHref) return;
+            if (!el.getAttribute('data-base-href')) {
+              el.setAttribute('data-base-href', baseHref);
+            }
+            el.setAttribute('href', appendModeToHref(baseHref, mode));
+          });
+        }
+
+        function stopPetals() {
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+          if (canvas) {
+            canvas.style.opacity = '0';
+            const ctx = canvas.getContext('2d');
+            if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+          }
+        }
+
+        function startPetals() {
+          if (!canvas) return;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+
+          let width = window.innerWidth;
+          let height = window.innerHeight;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+          const resize = () => {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = Math.floor(width * dpr);
+            canvas.height = Math.floor(height * dpr);
+            canvas.style.width = `${width}px`;
+            canvas.style.height = `${height}px`;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          };
+          resize();
+          window.addEventListener('resize', resize, { passive: true });
+
+          // Low density & restrained opacity so reading is never disturbed
+          const count = Math.min(16, Math.max(9, Math.floor(width / 110)));
+          const colors = [
+            'rgba(255, 183, 197, 0.42)',
+            'rgba(255, 209, 220, 0.36)',
+            'rgba(249, 168, 212, 0.32)',
+          ];
+          const makePetal = (randomY) => ({
+            x: Math.random() * width,
+            y: randomY ? Math.random() * height : -18 - Math.random() * 40,
+            vy: 0.35 + Math.random() * 0.42,
+            size: 4.5 + Math.random() * 4.5,
+            angle: Math.random() * Math.PI * 2,
+            spin: (Math.random() - 0.5) * 0.015,
+            sway: Math.random() * Math.PI * 2,
+            swaySpeed: 0.01 + Math.random() * 0.012,
+            color: colors[Math.floor(Math.random() * colors.length)],
+          });
+
+          petals = Array.from({ length: count }, () => makePetal(true));
+          canvas.style.opacity = '1';
+
+          const tick = () => {
+            if (html.dataset.dokiMode !== 'fantasy') {
+              stopPetals();
+              return;
+            }
+            ctx.clearRect(0, 0, width, height);
+            for (let i = 0; i < petals.length; i++) {
+              const p = petals[i];
+              p.sway += p.swaySpeed;
+              p.angle += p.spin;
+              p.x += Math.sin(p.sway) * 0.22;
+              p.y += p.vy;
+              if (p.y > height + 24 || p.x < -30 || p.x > width + 30) {
+                petals[i] = makePetal(false);
+              }
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.angle);
+              ctx.scale(1, 0.72 + Math.sin(p.sway) * 0.2);
+              ctx.fillStyle = p.color;
+              ctx.beginPath();
+              ctx.moveTo(0, -p.size);
+              ctx.bezierCurveTo(p.size * 0.8, -p.size * 0.6, p.size * 0.9, p.size * 0.5, 0, p.size * 0.95);
+              ctx.bezierCurveTo(-p.size * 0.9, p.size * 0.5, -p.size * 0.8, -p.size * 0.6, 0, -p.size);
+              ctx.fill();
+              ctx.restore();
+            }
+            rafId = requestAnimationFrame(tick);
+          };
+
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = requestAnimationFrame(tick);
+        }
+
+        function applyMode(mode, updateUrl) {
+          html.dataset.dokiMode = mode;
+          syncConstellationLinks(mode);
+
+          const modeBtn = document.getElementById('constellation-mode-btn');
+          if (modeBtn) {
+            modeBtn.setAttribute('aria-pressed', mode === 'fantasy' ? 'true' : 'false');
+            modeBtn.setAttribute(
+              'title',
+              mode === 'fantasy' ? '当前：幻想模式（点击切换现实）' : '当前：现实模式（点击切换幻想）'
+            );
+            const realityIcon = modeBtn.querySelector('[data-mode-icon="reality"]');
+            const fantasyIcon = modeBtn.querySelector('[data-mode-icon="fantasy"]');
+            const labelEl = modeBtn.querySelector('[data-mode-label]');
+            if (realityIcon) realityIcon.classList.toggle('hidden', mode === 'fantasy');
+            if (fantasyIcon) fantasyIcon.classList.toggle('hidden', mode !== 'fantasy');
+            if (labelEl) labelEl.textContent = mode === 'fantasy' ? '幻想' : '现实';
+            modeBtn.classList.toggle('text-[#ff4d79]', mode === 'fantasy');
+            modeBtn.classList.toggle('bg-[#ff4d79]/10', mode === 'fantasy');
+          }
+
+          if (mode === 'fantasy') {
+            startPetals();
+          } else {
+            stopPetals();
+          }
+
+          if (updateUrl) {
+            const url = new URL(window.location.href);
+            if (mode === 'fantasy') {
+              url.searchParams.set('mode', 'fantasy');
+            } else {
+              url.searchParams.delete('mode');
+            }
+            window.history.replaceState({}, '', url.toString());
+          }
+        }
+
+        const initialMode = getInitialMode();
+        applyMode(initialMode, false);
+
+        const modeBtn = document.getElementById('constellation-mode-btn');
+        if (modeBtn) {
+          modeBtn.addEventListener('click', () => {
+            const next = html.dataset.dokiMode === 'fantasy' ? 'reality' : 'fantasy';
+            applyMode(next, true);
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

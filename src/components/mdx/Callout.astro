@@ -1,0 +1,55 @@
+---
+import Icon from '../Icon.astro';
+
+interface Props {
+  type?: 'clinical' | 'note' | 'tip';
+  title?: string;
+}
+
+const { type = 'note', title } = Astro.props;
+
+const config = {
+  clinical: {
+    defaultTitle: '护理要点 · Clinical Note',
+    icon: 'stethoscope' as const,
+    container:
+      'border-[#3b82f6]/25 bg-[#3b82f6]/[0.055] text-[#1e3a5f]',
+    badge: 'text-[#2563eb]',
+    bar: 'bg-[#3b82f6]',
+  },
+  note: {
+    defaultTitle: '手记旁注 · Editorial Note',
+    icon: 'bookmark' as const,
+    container:
+      'border-[#ff4d79]/22 bg-[#ff4d79]/[0.05] text-[#4a1d2d]',
+    badge: 'text-[#e11d48]',
+    bar: 'bg-[#ff4d79]',
+  },
+  tip: {
+    defaultTitle: '速记提示 · Study Tip',
+    icon: 'lightbulb' as const,
+    container:
+      'border-emerald-500/25 bg-emerald-500/[0.055] text-[#144335]',
+    badge: 'text-emerald-600',
+    bar: 'bg-emerald-500',
+  },
+}[type];
+
+const displayTitle = title ?? config.defaultTitle;
+---
+
+<aside
+  class={`not-prose relative my-6 overflow-hidden rounded-[18px] border px-5 py-4 backdrop-blur-md ${config.container}`}
+>
+  <span
+    aria-hidden="true"
+    class={`absolute top-3 bottom-3 left-0 w-[3px] rounded-r-full ${config.bar}`}
+  />
+  <div class={`mb-2 flex items-center gap-2 text-xs font-semibold tracking-wider ${config.badge}`}>
+    <Icon name={config.icon} class="h-3.5 w-3.5 shrink-0" />
+    <span>{displayTitle}</span>
+  </div>
+  <div class="text-[14.5px] leading-[1.78] text-[#2c2c2e] [&>p:last-child]:mb-0">
+    <slot />
+  </div>
+</aside>
