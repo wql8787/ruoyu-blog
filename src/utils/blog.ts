@@ -41,9 +41,12 @@ export function formatIsoDate(date: Date): string {
 }
 
 export function sortPosts(posts: CollectionEntry<'blog'>[]) {
-  return [...posts].sort(
-    (a, b) => b.data.date.getTime() - a.data.date.getTime()
-  );
+  return [...posts].sort((a, b) => {
+    if (a.data.featured !== b.data.featured) {
+      return a.data.featured ? -1 : 1;
+    }
+    return b.data.date.getTime() - a.data.date.getTime();
+  });
 }
 
 export function toPostSummary(post: CollectionEntry<'blog'>) {

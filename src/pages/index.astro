@@ -10,8 +10,8 @@ const posts = sortPosts(rawPosts).map(toPostSummary);
 ---
 
 <BaseLayout
-  title="若愚 · 手记 | blog.doki.top"
-  description="在医疗现实的秩序与数字幻想的微光之间，写下随笔、护理笔记、观影手记与城市明信片。"
+  title="若愚 · 杂物堆 | blog.doki.top"
+  description="装机翻车、AI 互殴、动画安利，以及一些没啥用但想记下来的事。"
 >
   <main class="mx-auto w-full max-w-[980px] px-4 sm:px-6">
     <!-- Minimalist Masthead -->
@@ -20,19 +20,19 @@ const posts = sortPosts(rawPosts).map(toPostSummary);
         <div>
           <div class="font-mono-code inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] text-[#6e6e73] uppercase">
             <span class="h-1.5 w-1.5 rounded-full bg-[#ff4d79]" />
-            <span>RUOYU · JOURNAL &amp; NOTES</span>
+            <span>RUOYU · JUNKSHOP LOGS</span>
           </div>
           <h1 class="font-serif-editorial mt-2 text-[2rem] leading-tight font-bold tracking-tight text-[#1d1d1f] sm:text-[2.35rem]">
-            若愚 · 手记
+            若愚 · 杂物堆
           </h1>
-          <p class="mt-2 max-w-[52ch] text-[14.5px] leading-relaxed text-[#3a3a3c]">
-            在医疗现实的秩序与数字幻想的微光之间，收拢尚未褪色的笔记、光影与城市切片。
+          <p class="mt-2 max-w-none text-[14.5px] leading-relaxed text-[#3a3a3c]">
+            装机翻车、AI 互殴、动画安利，以及一些没啥用但想记下来的事。
           </p>
         </div>
 
         <div class="flex items-center gap-2">
           <span class="font-mono-code rounded-full border border-[#1d1d1f]/8 bg-white/75 px-3 py-1.5 text-[11px] font-medium text-[#3a3a3c]">
-            <span id="visible-count">{posts.length}</span> 篇手记
+            <span id="visible-count">{posts.length}</span> 篇杂记
           </span>
           <a
             href="/rss.xml"
@@ -186,7 +186,7 @@ const posts = sortPosts(rawPosts).map(toPostSummary);
       class="doki-paper mt-6 hidden rounded-[24px] px-6 py-12 text-center"
     >
       <p class="font-serif-editorial text-lg font-semibold text-[#1d1d1f]">
-        暂无匹配的手记
+        杂物堆里没翻到这篇
       </p>
       <p class="mt-1.5 text-xs text-[#6e6e73]">
         试试切换其他分类或清空搜索关键词。
@@ -222,7 +222,7 @@ const posts = sortPosts(rawPosts).map(toPostSummary);
       const emptyEl = document.getElementById('empty-search-state');
       const resetBtn = document.getElementById('reset-filter-btn');
 
-      const validCats = new Set(['all', 'essays', 'clinical', 'screening', 'travel']);
+      const validCats = new Set(['all', 'tinkering', 'watching', 'trips', 'notes']);
       const urlParams = new URLSearchParams(window.location.search);
       const initialCat = urlParams.get('category');
       let activeCat = initialCat && validCats.has(initialCat) ? initialCat : 'all';

@@ -10,7 +10,7 @@ interface Props {
 
 const {
   title,
-  description = '若愚 · 手记 — 在医疗现实的温度与数字幻想的微光之间。',
+  description = '若愚 · 杂物堆 — 装机翻车、AI 互殴、动画安利，以及一些没啥用但想记下来的事。',
   showProgressBar = false,
 } = Astro.props;
 ---
@@ -22,7 +22,7 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="alternate" type="application/rss+xml" title="若愚 · 手记 RSS" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="若愚 · 杂物堆 RSS" href="/rss.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -210,14 +210,14 @@ const {
             modeBtn.setAttribute('aria-pressed', mode === 'fantasy' ? 'true' : 'false');
             modeBtn.setAttribute(
               'title',
-              mode === 'fantasy' ? '当前：幻想模式（点击切换现实）' : '当前：现实模式（点击切换幻想）'
+              mode === 'fantasy' ? '当前：撒花模式（点击切回常规）' : '当前：常规模式（点击开启撒花）'
             );
             const realityIcon = modeBtn.querySelector('[data-mode-icon="reality"]');
             const fantasyIcon = modeBtn.querySelector('[data-mode-icon="fantasy"]');
             const labelEl = modeBtn.querySelector('[data-mode-label]');
             if (realityIcon) realityIcon.classList.toggle('hidden', mode === 'fantasy');
             if (fantasyIcon) fantasyIcon.classList.toggle('hidden', mode !== 'fantasy');
-            if (labelEl) labelEl.textContent = mode === 'fantasy' ? '幻想' : '现实';
+            if (labelEl) labelEl.textContent = mode === 'fantasy' ? '撒花' : '常规';
             modeBtn.classList.toggle('text-[#ff4d79]', mode === 'fantasy');
             modeBtn.classList.toggle('bg-[#ff4d79]/10', mode === 'fantasy');
           }
