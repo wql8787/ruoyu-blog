@@ -207,6 +207,17 @@ html[data-focus-mode="true"] #sakura-blog-canvas {
   );
 }
 
+.editorial-prose .table-scroll-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.6rem 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+.editorial-prose .table-scroll-wrap table {
+  margin: 0;
+}
+
 .editorial-prose table {
   width: 100%;
   border-collapse: collapse;
@@ -225,6 +236,7 @@ html[data-focus-mode="true"] #sakura-blog-canvas {
   font-weight: 600;
   color: var(--doki-ink);
   background: rgba(59, 130, 246, 0.05);
+  white-space: nowrap;
 }
 
 .editorial-prose img {

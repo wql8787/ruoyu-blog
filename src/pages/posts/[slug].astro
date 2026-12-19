@@ -89,7 +89,7 @@ const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 
         <!-- Article Header -->
         <header class="mx-auto max-w-[66ch] border-b border-[#1d1d1f]/8 pb-7">
-          <h1 class="font-serif-editorial text-[1.85rem] leading-[1.32] font-bold tracking-tight text-[#1d1d1f] sm:text-[2.25rem]">
+          <h1 class="font-serif-editorial text-balance text-[1.85rem] leading-[1.32] font-bold tracking-tight text-[#1d1d1f] sm:text-[2.25rem]">
             {summary.title}
           </h1>
 
@@ -334,7 +334,16 @@ const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
         if (e.key === 'Escape') closeLightbox();
       });
 
-      // 5. Subtle copy button on code blocks
+      // 5. Wrap tables in horizontal scroll container for mobile safety
+      document.querySelectorAll('#article-prose-body table').forEach((table) => {
+        if (table.parentElement?.classList.contains('table-scroll-wrap')) return;
+        const wrap = document.createElement('div');
+        wrap.className = 'table-scroll-wrap';
+        table.parentNode?.insertBefore(wrap, table);
+        wrap.appendChild(table);
+      });
+
+      // 6. Subtle copy button on code blocks
       document.querySelectorAll('#article-prose-body pre.astro-code').forEach((pre) => {
         pre.style.position = 'relative';
         const btn = document.createElement('button');
